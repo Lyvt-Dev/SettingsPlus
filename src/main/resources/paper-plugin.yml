@@ -1,0 +1,21 @@
+name: LyPlusSettings
+version: '2.1.0'
+main: dev.lyvt.lyplus.LyPlusSettings
+api-version: '1.21'
+author: Lyvt-Dev
+description: The central GUI and addon API for the Ly+ suite.
+website: https://lyvt.dev
+load: POSTWORLD
+dependencies:
+  server:
+    ProtocolLib:
+      load: BEFORE
+      required: false
+      join-classpath: true
+permissions:
+  settings.use:
+    description: Open the personal settings GUI and list addons.
+    default: true
+  settings.admin:
+    description: Reload Ly+ Settings and its addons.
+    default: op

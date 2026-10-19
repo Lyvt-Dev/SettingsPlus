@@ -1,0 +1,49 @@
+# Ly+ Settings v2.1.0 - by Lyvt-Dev
+# Every text and GUI position is editable; run /settings reload after changes.
+language: en
+prefixes:
+  core: "&8[&bLy+&8] &f"
+chat-filters:
+  enabled: true
+  server-prefix: "[Server]"
+  # SYSTEM_CHAT matching only considers messages containing this prefix.
+  # Pure actionbar overlays are not filtered.
+slots:
+  global-chat: 10
+  server-messages: 12
+  player-messages: 14
+sounds:
+  enabled: true
+messages:
+  en:
+    gui-title: "&8Ly+ &7| &fSettings"
+    global-chat: "&bGlobal Chat"
+    server-messages: "&bServer Messages"
+    player-messages: "&bPlayer Messages"
+    state-on: "&aEnabled"
+    state-off: "&cDisabled"
+    click-to-toggle: "&7Click to toggle."
+    toggle-saved: "&aSetting saved."
+    reload-done: "&aCore and addons reloaded."
+    no-permission: "&cYou do not have permission."
+    players-only: "&cOnly players can open the settings GUI."
+    addons-title: "&bInstalled Ly+ addons:"
+    addons-empty: "&7No addons are registered."
+    addon-icon: "&b%s"
+    addon-click: "&7Click to open this addon."
+  de:
+    gui-title: "&8Ly+ &7| &fEinstellungen"
+    global-chat: "&bGesamter Chat"
+    server-messages: "&bServernachrichten"
+    player-messages: "&bSpielernachrichten"
+    state-on: "&aAktiviert"
+    state-off: "&cDeaktiviert"
+    click-to-toggle: "&7Zum Umschalten klicken."
+    toggle-saved: "&aEinstellung gespeichert."
+    reload-done: "&aCore und Addons neu geladen."
+    no-permission: "&cDafür hast du keine Rechte."
+    players-only: "&cNur Spieler können das Menü öffnen."
+    addons-title: "&bInstallierte Ly+ Addons:"
+    addons-empty: "&7Keine Addons registriert."
+    addon-icon: "&b%s"
+    addon-click: "&7Klicken, um das Addon zu öffnen."
