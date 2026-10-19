@@ -4,28 +4,51 @@ on:
     branches: [main]
     tags: ['v*']
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Checkout sources
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Build and test
+
+      - name: Compile and test
         run: mvn --batch-mode clean verify
-      - uses: actions/upload-artifact@v4
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
         with:
           name: LyPlusSettings-jar
           path: target/LyPlusSettings-*.jar
           if-no-files-found: error
+
+      # One-time publication of this recovery version from main.
+      # Future releases can be published by pushing v* tags instead.
+      - name: Publish reconstruction v2.1.0
+        if: github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[publish v2.1.0]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v2.1.0 target/LyPlusSettings-2.1.0.jar \
+            --target "$GITHUB_SHA" \
+            --title "Ly+ Settings v2.1.0 — Recovery Update" \
+            --notes-file RELEASE_NOTES.md
+
       - name: Publish tagged GitHub release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" target/LyPlusSettings-*.jar --generate-notes --title "Ly+ Settings ${GITHUB_REF_NAME}"
+          gh release create "${GITHUB_REF_NAME}" target/LyPlusSettings-*.jar \
+            --title "Ly+ Settings ${GITHUB_REF_NAME}" \
+            --generate-notes
